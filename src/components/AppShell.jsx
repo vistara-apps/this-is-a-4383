@@ -2,7 +2,7 @@ import React from 'react'
 import { 
   LayoutDashboard, 
   MapPin, 
-  Route, 
+  Router, 
   MessageSquare, 
   Settings,
   Cloud,
@@ -16,7 +16,7 @@ const AppShell = ({ children, activeTab, setActiveTab }) => {
   const navigation = [
     { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
     { id: 'jobs', name: 'Jobs', icon: MapPin },
-    { id: 'routes', name: 'Routes', icon: Route },
+    { id: 'routes', name: 'Routes', icon: Router },
     { id: 'communications', name: 'Communications', icon: MessageSquare },
   ]
 

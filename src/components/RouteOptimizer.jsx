@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Route, Zap, Clock, Fuel, MapPin, Play, BarChart3 } from 'lucide-react'
+import { Zap, Clock, Fuel, MapPin, Play, BarChart3 } from 'lucide-react'
 
 const RouteOptimizer = ({ routes, optimizeRoute }) => {
   const [selectedRoute, setSelectedRoute] = useState(routes[0]?.routeId || null)
