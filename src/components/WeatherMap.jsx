@@ -126,11 +126,14 @@ const WeatherMap = ({ jobs, weatherData }) => {
 
       {/* Map controls */}
       <div className="absolute top-4 right-4 space-y-2">
-        <button className="bg-dark-surface border border-dark-border rounded-lg p-2 hover:bg-dark-border transition-colors">
+        <button className="bg-dark-surface/90 backdrop-blur-sm border border-dark-border rounded-lg p-2 hover:bg-dark-border transition-all hover:scale-105" aria-label="Zoom in">
           <span className="text-dark-textSecondary text-lg font-bold">+</span>
         </button>
-        <button className="bg-dark-surface border border-dark-border rounded-lg p-2 hover:bg-dark-border transition-colors">
+        <button className="bg-dark-surface/90 backdrop-blur-sm border border-dark-border rounded-lg p-2 hover:bg-dark-border transition-all hover:scale-105" aria-label="Zoom out">
           <span className="text-dark-textSecondary text-lg font-bold">−</span>
+        </button>
+        <button className="bg-dark-surface/90 backdrop-blur-sm border border-dark-border rounded-lg p-2 hover:bg-dark-border transition-all hover:scale-105" aria-label="Refresh weather data">
+          <div className="w-4 h-4 border-2 border-dark-textSecondary border-t-primary rounded-full animate-spin"></div>
         </button>
       </div>
     </div>

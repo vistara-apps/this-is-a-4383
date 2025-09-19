@@ -55,12 +55,12 @@ const CustomerComms = ({ jobs }) => {
           </p>
         </div>
         <div className="flex space-x-2">
-          <button className="btn-primary flex items-center space-x-2">
-            <MessageSquare className="h-4 w-4" />
+          <button className="btn-primary">
+            <MessageSquare className="h-4 w-4 mr-2" />
             <span>SMS</span>
           </button>
-          <button className="bg-dark-border text-dark-text hover:bg-dark-border/80 px-4 py-2 rounded-md flex items-center space-x-2">
-            <Mail className="h-4 w-4" />
+          <button className="btn-secondary">
+            <Mail className="h-4 w-4 mr-2" />
             <span>Email</span>
           </button>
         </div>
@@ -75,7 +75,7 @@ const CustomerComms = ({ jobs }) => {
           </div>
           <p className="text-2xl font-bold text-dark-text">{weatherRiskJobs.length}</p>
           <p className="text-sm text-dark-textSecondary">Jobs need weather notifications</p>
-          <button className="btn-primary text-xs mt-2">
+          <button className="btn-primary btn-sm mt-3 w-full">
             Send Weather Alerts
           </button>
         </div>
@@ -87,7 +87,7 @@ const CustomerComms = ({ jobs }) => {
           </div>
           <p className="text-2xl font-bold text-dark-text">{todayJobs.length}</p>
           <p className="text-sm text-dark-textSecondary">Customers scheduled today</p>
-          <button className="bg-dark-border text-dark-text hover:bg-dark-border/80 px-3 py-1 rounded-md text-xs mt-2">
+          <button className="btn-secondary btn-sm mt-3 w-full">
             Send Arrival Notifications
           </button>
         </div>
@@ -101,7 +101,7 @@ const CustomerComms = ({ jobs }) => {
             {jobs.filter(j => j.status === 'completed').length}
           </p>
           <p className="text-sm text-dark-textSecondary">Send completion confirmations</p>
-          <button className="bg-dark-border text-dark-text hover:bg-dark-border/80 px-3 py-1 rounded-md text-xs mt-2">
+          <button className="btn-secondary btn-sm mt-3 w-full">
             Send Confirmations
           </button>
         </div>
@@ -120,7 +120,7 @@ const CustomerComms = ({ jobs }) => {
             <select
               value={selectedTemplate}
               onChange={(e) => setSelectedTemplate(e.target.value)}
-              className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text focus:outline-none focus:ring-2 focus:ring-primary"
+              className="input"
             >
               {Object.entries(templates).map(([key, template]) => (
                 <option key={key} value={key}>
@@ -155,16 +155,16 @@ const CustomerComms = ({ jobs }) => {
               onChange={(e) => setCustomMessage(e.target.value)}
               placeholder="Add a custom message..."
               rows={3}
-              className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder-dark-textSecondary focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+              className="input resize-none"
             />
           </div>
 
           <button 
             onClick={handleSendMessages}
             disabled={selectedJobs.length === 0}
-            className="btn-primary w-full disabled:opacity-50 flex items-center justify-center space-x-2"
+            className="btn-primary w-full disabled:opacity-50"
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4 mr-2" />
             <span>Send to {selectedJobs.length} Selected</span>
           </button>
         </div>

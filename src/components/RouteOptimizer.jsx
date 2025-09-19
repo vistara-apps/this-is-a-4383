@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Route, Zap, Clock, Fuel, MapPin, Play, BarChart3 } from 'lucide-react'
+import { Navigation, Zap, Clock, Fuel, MapPin, Play, BarChart3 } from 'lucide-react'
 
 const RouteOptimizer = ({ routes, optimizeRoute }) => {
   const [selectedRoute, setSelectedRoute] = useState(routes[0]?.routeId || null)
@@ -36,16 +36,16 @@ const RouteOptimizer = ({ routes, optimizeRoute }) => {
         <button 
           onClick={handleOptimize}
           disabled={isOptimizing}
-          className="btn-primary flex items-center space-x-2 disabled:opacity-50"
+          className="btn-primary disabled:opacity-50"
         >
           {isOptimizing ? (
             <>
-              <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" />
+              <div className="spinner mr-2" />
               <span>Optimizing...</span>
             </>
           ) : (
             <>
-              <Zap className="h-4 w-4" />
+              <Zap className="h-4 w-4 mr-2" />
               <span>Optimize Route</span>
             </>
           )}

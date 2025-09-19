@@ -10,28 +10,125 @@
   body {
     background-color: theme('colors.dark.bg');
     color: theme('colors.dark.text');
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.875rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
 }
 
 @layer components {
+  /* Button Components */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
   .btn-primary {
-    background-color: theme('colors.primary');
-    color: white;
+    @apply btn bg-primary text-white hover:bg-primary/90 hover:shadow-lg hover:scale-[1.02] focus:ring-primary/50 active:scale-[0.98];
     padding: theme('spacing.sm') theme('spacing.lg');
-    border-radius: theme('borderRadius.md');
-    font-weight: 500;
-    transition: all 0.2s;
   }
 
-  .btn-primary:hover {
-    background-color: hsl(140 60% 42%);
+  .btn-secondary {
+    @apply btn bg-dark-border text-dark-text hover:bg-dark-border/80 hover:shadow-md focus:ring-dark-border;
+    padding: theme('spacing.sm') theme('spacing.lg');
   }
 
+  .btn-sm {
+    padding: theme('spacing.xs') theme('spacing.md');
+    font-size: 0.875rem;
+  }
+
+  .btn-lg {
+    padding: theme('spacing.md') theme('spacing.xl');
+    font-size: 1.125rem;
+  }
+
+  /* Card Components */
   .card {
-    background-color: theme('colors.dark.surface');
-    border: 1px solid theme('colors.dark.border');
-    border-radius: theme('borderRadius.lg');
-    box-shadow: theme('boxShadow.card');
+    @apply bg-dark-surface border border-dark-border rounded-lg shadow-card transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-xl hover:border-dark-border/60 hover:-translate-y-0.5;
+  }
+
+  .card-interactive {
+    @apply card-hover cursor-pointer;
+  }
+
+  /* Input Components */
+  .input {
+    @apply w-full px-4 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder-dark-textSecondary transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50;
+  }
+
+  .input-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-success { @apply bg-green-400; }
+  .status-warning { @apply bg-yellow-400; }
+  .status-danger { @apply bg-red-400; }
+  .status-info { @apply bg-blue-400; }
+
+  /* Animation Utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
   }
 }

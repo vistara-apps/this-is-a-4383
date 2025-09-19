@@ -35,8 +35,8 @@ const JobsManager = ({ jobs, updateJobStatus }) => {
             Manage and track all scheduled lawn care jobs
           </p>
         </div>
-        <button className="btn-primary flex items-center space-x-2">
-          <Plus className="h-4 w-4" />
+        <button className="btn-primary">
+          <Plus className="h-4 w-4 mr-2" />
           <span>Add Job</span>
         </button>
       </div>
@@ -54,43 +54,74 @@ const JobsManager = ({ jobs, updateJobStatus }) => {
       </div>
 
       {/* Filters */}
-      <div className="card p-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-dark-textSecondary" />
-            <input
-              type="text"
-              placeholder="Search customers or addresses..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder-dark-textSecondary focus:outline-none focus:ring-2 focus:ring-primary"
-            />
+      <div className="card-hover">
+        <div className="p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-dark-text">Filter & Search</h3>
+            <button className="text-sm text-primary hover:text-primary/80 font-medium">
+              Clear All
+            </button>
           </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-dark-textSecondary" />
+              <input
+                type="text"
+                placeholder="Search customers or addresses..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="input pl-10"
+              />
+            </div>
 
-          {/* Status Filter */}
-          <select
-            value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-4 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Statuses</option>
-            <option value="scheduled">Scheduled</option>
-            <option value="in-progress">In Progress</option>
-            <option value="completed">Completed</option>
-          </select>
+            {/* Status Filter */}
+            <select
+              value={filterStatus}
+              onChange={(e) => setFilterStatus(e.target.value)}
+              className="input"
+            >
+              <option value="all">All Statuses</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
 
-          {/* Weather Filter */}
-          <select
-            value={filterWeather}
-            onChange={(e) => setFilterWeather(e.target.value)}
-            className="px-4 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Weather Risks</option>
-            <option value="low">Low Risk</option>
-            <option value="medium">Medium Risk</option>
-            <option value="high">High Risk</option>
-          </select>
+            {/* Weather Filter */}
+            <select
+              value={filterWeather}
+              onChange={(e) => setFilterWeather(e.target.value)}
+              className="input"
+            >
+              <option value="all">All Weather Risks</option>
+              <option value="low">Low Risk</option>
+              <option value="medium">Medium Risk</option>
+              <option value="high">High Risk</option>
+            </select>
+          </div>
+          
+          {/* Active Filters */}
+          {(searchTerm || filterStatus !== 'all' || filterWeather !== 'all') && (
+            <div className="flex items-center space-x-2 mt-4 pt-4 border-t border-dark-border">
+              <span className="text-sm text-dark-textSecondary">Active filters:</span>
+              {searchTerm && (
+                <span className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">
+                  Search: "{searchTerm}"
+                </span>
+              )}
+              {filterStatus !== 'all' && (
+                <span className="px-2 py-1 bg-blue-500/10 text-blue-400 text-xs rounded-full">
+                  Status: {filterStatus}
+                </span>
+              )}
+              {filterWeather !== 'all' && (
+                <span className="px-2 py-1 bg-yellow-500/10 text-yellow-400 text-xs rounded-full">
+                  Weather: {filterWeather}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
